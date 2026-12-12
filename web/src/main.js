@@ -3,7 +3,7 @@ import * as audio from './audio.js';
 import { initSolver, call as solverCall } from './solver.js';
 import { Scanner, classify, CANON, CANON_KEYS } from './camera.js';
 
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => Array.from(document.querySelectorAll(s));
 

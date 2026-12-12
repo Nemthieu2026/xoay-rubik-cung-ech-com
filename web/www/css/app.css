@@ -21,7 +21,8 @@ header > span { background: none; }
 .home-top { text-align: center; }
 .logo { width: 132px; height: 132px; filter: drop-shadow(0 6px 10px rgba(0,0,0,.12)); animation: bob 2.4s ease-in-out infinite; }
 @keyframes bob { 50% { transform: translateY(-6px) rotate(-2deg); } }
-h1 { margin: 4px 0 0; font-size: 28px; color: var(--gd); }
+h1 { margin: 4px 0 0; font-size: 26px; line-height: 1.2; color: var(--gd); }
+.nw { white-space: nowrap; }
 .sub { margin: 2px 0 0; opacity: .75; }
 .card { background: var(--card); border-radius: 20px; padding: 14px; box-shadow: 0 4px 14px rgba(20,80,40,.08); }
 .label { font-weight: 800; margin: 2px 0 8px; }

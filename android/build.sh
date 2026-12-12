@@ -1,5 +1,5 @@
 #!/bin/bash
-# Đóng gói APK (không cần Android Studio).
+# Đóng gói APK Xoay rubik cùng Ếch cốm (không cần Android Studio).
 # Cần: JDK 17+, Python 3, zip, và các công cụ trong thư mục TOOLS (xem README).
 # Biến: VC (versionCode), VN (versionName), TOOLS, KEYSTORE (.p12), KEYPASS_FILE, KEYALIAS
 set -e
@@ -18,5 +18,5 @@ cp $O/base.apk $O/unsigned.apk
 (cd $O && zip -q -0 unsigned.apk classes.dex)
 python3 -I $A/tools-src/align.py $O/unsigned.apk $O/aligned.apk
 javac -cp $T/apksig-2.3.0.jar -d $O/tools $A/tools-src/Sign.java $A/tools-src/Verify.java
-java -cp $T/apksig-2.3.0.jar:$O/tools Sign $O/aligned.apk $O/app.apk $KEYSTORE $KEYPASS_FILE $KEYALIAS
+java --add-exports java.base/sun.security.x509=ALL-UNNAMED --add-exports java.base/sun.security.pkcs=ALL-UNNAMED --add-exports java.base/sun.security.util=ALL-UNNAMED -cp $T/apksig-2.3.0.jar:$O/tools Sign $O/aligned.apk $O/app.apk $KEYSTORE $KEYPASS_FILE $KEYALIAS
 java -cp $T/apksig-2.3.0.jar:$O/tools Verify $O/app.apk
