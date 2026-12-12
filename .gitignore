@@ -1,0 +1,8 @@
+node_modules/
+android/out/
+tools/
+*.class
+*.apk
+*.p12
+*.jks
+pass.txt
