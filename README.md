@@ -16,6 +16,9 @@ App Android hướng dẫn các bạn 10–15 tuổi xếp khối Rubik, có ch�
 |---|---|---|---|
 | ![](docs/1-trang-chu.png) | ![](docs/2-goi-y.png) | ![](docs/3-chuc-mung.png) | ![](docs/4-huong-dan-khoi-that.png) |
 
+## Dùng trên iPhone
+Mở trang https://nemthieu2026.github.io/xoay-rubik-cung-ech-com/ bằng Safari, bấm nút Chia sẻ rồi chọn **Thêm vào Màn hình chính**. App mở toàn màn hình như app thật, chạy được cả khi không có mạng sau lần mở đầu. Trang web lấy từ nhánh `gh-pages` (bản sao của `web/www`).
+
 ## Cấu trúc
 - `web/src/` – mã nguồn JavaScript (khối 3D, bộ giải, camera, âm thanh, giao diện).
 - `web/www/` – bản web đã đóng gói (mở `index.html` qua máy chủ https hoặc localhost để chạy thử).
@@ -24,8 +27,8 @@ App Android hướng dẫn các bạn 10–15 tuổi xếp khối Rubik, có ch�
 ## Đóng gói lại
 ```bash
 cd web && npm install
-npx esbuild src/main.js --bundle --format=iife --minify --target=chrome90 --outfile=www/js/app.js
-npx esbuild src/solver-worker.js --bundle --format=iife --minify --target=chrome90 --outfile=www/js/solver-worker.js
+npx esbuild src/main.js --bundle --format=iife --minify --target=chrome90,safari15 --outfile=www/js/app.js
+npx esbuild src/solver-worker.js --bundle --format=iife --minify --target=chrome90,safari15 --outfile=www/js/solver-worker.js
 ```
 Công cụ Android (tải từ Maven Central vào thư mục `tools/`): `org.apktool:apktool-lib:3.0.3` (giải nén `prebuilt/linux/aapt2` và `prebuilt/android-framework.jar`), `com.jakewharton.android.repackaged:dalvik-dx:16.0.1`, `com.android.tools.build:apksig:2.3.0`, `org.robolectric:android-all:13-robolectric-9030017`. Sau đó:
 ```bash

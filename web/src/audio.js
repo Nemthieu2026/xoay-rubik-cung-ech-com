@@ -13,7 +13,13 @@ function ac() {
   if (ctx.state === 'suspended') ctx.resume();
   return ctx;
 }
-export function unlock() { ac(); }
+export function unlock() {
+  // iPhone: phát cả khi gạt nút im lặng (Safari 16.4+), và mở khoá âm thanh bằng một tiếng câm
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+  const c = ac(); if (!c) return false;
+  try { const b = c.createBuffer(1, 1, 22050), s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start(0); } catch (e) {}
+  return c.state === 'running';
+}
 
 function tone(freq, t, dur, { type = 'triangle', vol = 0.3, out, attack = 0.01, slide = 0 } = {}) {
   const c = ac(); if (!c) return;

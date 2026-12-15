@@ -3,7 +3,7 @@ import * as audio from './audio.js';
 import { initSolver, call as solverCall } from './solver.js';
 import { Scanner, classify, CANON, CANON_KEYS } from './camera.js';
 
-const VERSION = '1.0.1';
+const VERSION = '1.0.2';
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => Array.from(document.querySelectorAll(s));
 
@@ -47,7 +47,15 @@ function goBack() {
   return true;
 }
 window.__back = () => (goBack() ? 'ok' : 'exit');
-document.addEventListener('pointerdown', () => audio.unlock(), { once: true });
+{ // mở khoá âm thanh ở lần chạm đầu (iPhone cần touchend/click)
+  const evs = ['pointerdown', 'touchend', 'click'];
+  const u = () => { if (audio.unlock()) evs.forEach((t) => document.removeEventListener(t, u, true)); };
+  evs.forEach((t) => document.addEventListener(t, u, true));
+}
+// bản web: lưu để chạy không cần mạng (không dùng trong app Android)
+if ('serviceWorker' in navigator && location.protocol === 'https:' && location.hostname !== 'appassets.androidplatform.net') {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
 
 // ---------------- trang chủ ----------------
 function fmtTime(sec) { sec = Math.round(sec); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); }
