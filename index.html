@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#2fbf5a">
+<title>Xoay rubik cùng Ếch cốm</title>
+<link rel="icon" href="img/logo.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Ếch cốm Rubik">
+<meta name="format-detection" content="telephone=no">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- TRANG CHỦ -->
+  <section class="screen active" id="home">
+    <div class="home-top">
+      <img src="img/logo.svg" class="logo" alt="">
+      <h1>Xoay rubik <span class="nw">cùng Ếch cốm</span></h1>
+      <p class="sub">Học xếp khối lập phương thật vui!</p>
+    </div>
+    <div class="card">
+      <div class="label">Chọn loại khối</div>
+      <div class="chips" id="size-chips">
+        <button data-n="2">2×2</button><button data-n="3">3×3</button><button data-n="4">4×4</button><button data-n="5">5×5</button>
+      </div>
+      <div class="label">Độ khó</div>
+      <div class="chips" id="level-chips">
+        <button data-l="de">😊 Dễ</button><button data-l="vua">🙂 Vừa</button><button data-l="kho">😎 Khó</button>
+      </div>
+      <button class="big primary" id="btn-play">▶ Chơi ngay</button>
+      <div class="best" id="home-best"></div>
+    </div>
+    <div class="tiles">
+      <button class="tile" data-go="camera"><span>📷</span>Chụp khối thật</button>
+      <button class="tile" data-go="learn"><span>📖</span>Học cách xếp</button>
+      <button class="tile" data-go="scores"><span>🏆</span>Bảng điểm</button>
+      <button class="tile" data-go="settings"><span>⚙️</span>Cài đặt</button>
+    </div>
+  </section>
+
+  <!-- CHƠI 3D -->
+  <section class="screen" id="game">
+    <header><button class="back">◀</button><h2 id="game-title">Khối 3×3</h2><button class="icon" id="btn-music">🔊</button></header>
+    <div class="stats"><span>⏱ <b id="st-time">0:00</b></span><span>🔄 <b id="st-moves">0</b> lượt</span><span>💡 <b id="st-hints">0</b></span></div>
+    <div class="view" id="game-view"></div>
+    <div class="hintbar" id="hintbar"><img src="img/frog.svg" alt=""><span id="hint-text">Vuốt trên khối để xoay một lớp. Vuốt ra ngoài khối để xoay góc nhìn.</span></div>
+    <div class="toolbar">
+      <button id="btn-hint" class="primary">💡 Gợi ý</button>
+      <button id="btn-undo">↶ Lùi</button>
+      <button id="btn-new">🔀 Xáo mới</button>
+      <button id="btn-view">🎯 Nhìn lại</button>
+    </div>
+  </section>
+
+  <!-- HỌC -->
+  <section class="screen" id="learn">
+    <header><button class="back">◀</button><h2>Học cách xếp 3×3</h2><span></span></header>
+    <div class="view small" id="learn-view"></div>
+    <div class="playline" id="learn-alg"></div>
+    <div class="scroll" id="learn-list"></div>
+  </section>
+
+  <!-- CAMERA -->
+  <section class="screen" id="camera">
+    <header><button class="back">◀</button><h2>Chụp khối 3×3 thật</h2><span></span></header>
+    <div class="cam-wrap">
+      <video id="cam-video" playsinline autoplay muted></video>
+      <div class="cam-grid" id="cam-grid"></div>
+      <div class="cam-msg" id="cam-msg"></div>
+    </div>
+    <div class="cam-guide">
+      <div class="net-mini" id="net-mini"></div>
+      <div><div class="step-t" id="cam-step"></div><div class="step-d" id="cam-tip"></div></div>
+    </div>
+    <div class="toolbar">
+      <button id="cam-redo">↶ Chụp lại</button>
+      <button id="cam-shot" class="primary big-shot">📸 Chụp</button>
+      <button id="cam-manual">✏️ Tự tô</button>
+    </div>
+  </section>
+
+  <!-- KIỂM TRA MÀU -->
+  <section class="screen" id="review">
+    <header><button class="back">◀</button><h2>Kiểm tra màu</h2><span></span></header>
+    <p class="note">Chạm vào ô bị sai để đổi màu cho đúng với khối thật.</p>
+    <div class="net" id="net"></div>
+    <div class="palette" id="palette"></div>
+    <div class="err" id="review-err"></div>
+    <div class="toolbar">
+      <button id="rev-rescan">📷 Chụp lại</button>
+      <button id="rev-solve" class="primary">🧩 Hướng dẫn giải</button>
+    </div>
+  </section>
+
+  <!-- HƯỚNG DẪN TỪNG BƯỚC -->
+  <section class="screen" id="guide">
+    <header><button class="back">◀</button><h2>Làm theo ếch nhé!</h2><span></span></header>
+    <div class="hold" id="guide-hold"></div>
+    <div class="view" id="guide-view"></div>
+    <div class="progress"><div id="guide-bar"></div></div>
+    <div class="gstep">
+      <div class="gnum" id="guide-num"></div>
+      <div class="gmove" id="guide-move"></div>
+      <div class="gtext" id="guide-text"></div>
+      <div class="gnext" id="guide-next"></div>
+    </div>
+    <div class="toolbar">
+      <button id="g-prev">◀ Lùi</button>
+      <button id="g-replay">🔁 Xem lại</button>
+      <button id="g-next" class="primary">Xong, tiếp ▶</button>
+    </div>
+  </section>
+
+  <!-- BẢNG ĐIỂM -->
+  <section class="screen" id="scores">
+    <header><button class="back">◀</button><h2>Bảng điểm</h2><span></span></header>
+    <div class="chips" id="score-chips"><button data-n="2">2×2</button><button data-n="3">3×3</button><button data-n="4">4×4</button><button data-n="5">5×5</button></div>
+    <div class="scroll" id="score-list"></div>
+    <p class="note small">Điểm = điểm gốc (theo loại khối và độ khó) − 1 điểm mỗi giây − 20 điểm mỗi lần gợi ý. ⭐⭐⭐ khi không dùng gợi ý.</p>
+    <div class="toolbar"><button id="score-clear">🗑 Xoá bảng điểm</button></div>
+  </section>
+
+  <!-- CÀI ĐẶT -->
+  <section class="screen" id="settings">
+    <header><button class="back">◀</button><h2>Cài đặt</h2><span></span></header>
+    <div class="scroll">
+      <div class="card">
+        <label class="row">Tên của em<input id="set-name" maxlength="20" placeholder="Nhập tên"></label>
+        <label class="row">Nhạc nền<input type="checkbox" id="set-music"></label>
+        <label class="row">Âm thanh<input type="checkbox" id="set-sfx"></label>
+        <label class="row">Tự hiện gợi ý sau 5 giây<input type="checkbox" id="set-auto"></label>
+        <p class="note small">Gợi ý tự hiện cũng được tính vào số lần gợi ý.</p>
+      </div>
+      <div class="card about">
+        <b>Xoay rubik cùng Ếch cốm</b> <span id="ver"></span><br>
+        Ứng dụng tự làm, dùng thư viện mở: three.js (MIT), cubejs – bộ giải hai pha Kociemba (MIT). Nhạc và âm thanh được tạo trực tiếp trong máy.
+      </div>
+    </div>
+  </section>
+
+  <!-- CHÚC MỪNG -->
+  <div class="overlay" id="celebrate">
+    <canvas id="confetti"></canvas>
+    <div class="cele-box">
+      <img src="img/frog.svg" class="frog-jump" alt="">
+      <h1>TUYỆT VỜI!</h1>
+      <p id="cele-sub"></p>
+      <div class="stars" id="cele-stars"></div>
+      <div class="cele-score" id="cele-score"></div>
+      <div class="record" id="cele-record">🏅 Kỷ lục mới!</div>
+      <div class="cele-stats" id="cele-stats"></div>
+      <label class="namebox" id="cele-namebox">Tên em: <input id="cele-name" maxlength="20" placeholder="Nhập tên"></label>
+      <div class="toolbar">
+        <button id="cele-home">🏠 Trang chủ</button>
+        <button id="cele-again" class="primary">▶ Chơi tiếp</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <div class="loading" id="loading"><div class="spin"></div><p id="loading-text">Đang chuẩn bị…</p></div>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>
